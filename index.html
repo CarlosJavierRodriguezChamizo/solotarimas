@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sólo Tarimas · Revisión de diseño</title>
+<link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>Sólo Tarimas</strong><span>Revisión del diseño e-commerce</span></div>
+  <div class="ctrl">
+    <div class="seg" id="seg-device" role="group" aria-label="Dispositivo">
+      <button data-device="desktop" class="on">Escritorio</button>
+      <button data-device="mobile">Móvil</button>
+    </div>
+    <div class="seg" id="seg-mode" role="group" aria-label="Modo">
+      <button data-mode="nav" class="on" title="Navega por el prototipo con los enlaces">Navegar</button>
+      <button data-mode="comment" title="Haz clic sobre el diseño para dejar un comentario">Comentar</button>
+    </div>
+    <label class="who">Tu nombre <input id="who" type="text" maxlength="60" placeholder="Nombre" autocomplete="name"></label>
+    <button class="ghost" id="toggle-panel">Comentarios <b id="count-open">0</b></button>
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<div class="layout">
+  <nav class="views" id="views" aria-label="Vistas"></nav>
+  <main class="stage" id="stage"><div class="empty">Cargando…</div></main>
+  <aside class="panel" id="panel" aria-label="Comentarios">
+    <div class="panel-head">
+      <h2 id="panel-title">Comentarios</h2>
+      <div class="seg small" id="seg-filter"><button data-f="open" class="on">Abiertos</button><button data-f="all">Todos</button></div>
+    </div>
+    <div class="io"><button class="ghost" id="btn-export" title="Descarga todos los comentarios en un archivo .json">Exportar</button><button class="ghost" id="btn-import" title="Añade los comentarios de otro archivo .json">Importar</button><input type="file" id="file-import" accept="application/json,.json" multiple hidden></div>
+    <ul id="clist" class="clist"></ul>
+    <p class="hint" id="hint">Activa «Comentar» y haz clic en el punto del diseño que quieras cambiar.</p>
+  </aside>
+</div>
+<div id="pop" class="pop" hidden>
+  <textarea id="pop-text" rows="4" maxlength="1500" placeholder="¿Qué quieres cambiar aquí?"></textarea>
+  <div class="pop-row"><button class="ghost" id="pop-cancel">Cancelar</button><button class="primary" id="pop-save">Guardar comentario</button></div>
+</div>
+<script src="js/data.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
